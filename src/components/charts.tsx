@@ -6,9 +6,10 @@
    ============================================================ */
 import { useId, useRef, useState } from "react";
 
-const AXIS = "#94a3b8";
-const GRID = "#eef2f8";
-const INK = "#0b1530";
+const AXIS = "var(--chart-axis)";
+const GRID = "var(--chart-grid)";
+const INK = "var(--inverse-bg)";
+const INK_TEXT = "var(--inverse-ink)";
 
 /* ---------------- Line chart (pace trend) ---------------- */
 export function LineChart({
@@ -80,8 +81,8 @@ export function LineChart({
     >
       <defs>
         <linearGradient id={`area-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1677ff" stopOpacity="0.16" />
-          <stop offset="1" stopColor="#1677ff" stopOpacity="0" />
+          <stop offset="0" stopColor="#4a90ff" stopOpacity="0.18" />
+          <stop offset="1" stopColor="#4a90ff" stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -95,10 +96,10 @@ export function LineChart({
       ))}
 
       <path d={area} fill={`url(#area-${uid})`} />
-      <path d={line} fill="none" stroke="#1677ff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={line} fill="none" stroke="var(--blue-600)" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
 
       {/* crosshair */}
-      <line x1={x(show)} x2={x(show)} y1={padT} y2={padT + plotH} stroke="#1677ff" strokeOpacity="0.25" strokeWidth={1.4} />
+      <line x1={x(show)} x2={x(show)} y1={padT} y2={padT + plotH} stroke="var(--blue-600)" strokeOpacity="0.35" strokeWidth={1.4} />
 
       {data.map((d, i) => (
         <text key={i} x={x(i)} y={H - 8} textAnchor="middle" fontSize="10" fill={AXIS} fontWeight={i === show ? 700 : 500} className="num">
@@ -106,12 +107,12 @@ export function LineChart({
         </text>
       ))}
 
-      <circle cx={x(show)} cy={y(data[show].pace)} r={5.5} fill="#fff" stroke="#1677ff" strokeWidth={2.6} />
+      <circle cx={x(show)} cy={y(data[show].pace)} r={5.5} fill="var(--surface)" stroke="var(--blue-600)" strokeWidth={2.6} />
 
       {/* readout bubble */}
       <g transform={`translate(${Math.min(Math.max(x(show), padL + 24), W - padR - 24)}, ${Math.max(y(data[show].pace) - 30, 12)})`}>
         <rect x={-25} y={-15} width={50} height={22} rx={7} fill={INK} />
-        <text x={0} y={0} textAnchor="middle" fontSize="11" fontWeight={700} fill="#fff" className="num">
+        <text x={0} y={0} textAnchor="middle" fontSize="11" fontWeight={700} fill={INK_TEXT} className="num">
           {format(data[show].pace)}{unit}
         </text>
       </g>
@@ -150,7 +151,7 @@ export function BarChart({
         return (
           <g key={i} onPointerDown={() => setActive(i)} style={{ cursor: "pointer" }}>
             {d.min === 0 ? (
-              <rect x={x} y={padT + plotH - 4} width={bw} height={4} rx={2} fill="#e2e8f2" />
+              <rect x={x} y={padT + plotH - 4} width={bw} height={4} rx={2} fill="var(--chart-bar-zero)" />
             ) : (
               <rect
                 x={x}
@@ -158,7 +159,7 @@ export function BarChart({
                 width={bw}
                 height={h}
                 rx={6}
-                fill={isHi ? "#1677ff" : "#bcd3f5"}
+                fill={isHi ? "var(--blue-600)" : "var(--chart-bar-muted)"}
               />
             )}
             {d.min > 0 && (
@@ -208,7 +209,7 @@ export function CompareRow({
               className="compare-bar"
               style={{
                 width: `${(d.value / max) * 100}%`,
-                background: better ? "var(--blue-600)" : "#c3d5f2",
+                background: better ? "var(--blue-600)" : "var(--chart-bar-muted)",
               }}
             />
           </div>
@@ -246,15 +247,15 @@ export function ElevationProfile({
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label="Elevation profile">
       <defs>
         <linearGradient id={`el-${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#64748b" stopOpacity="0.22" />
-          <stop offset="1" stopColor="#64748b" stopOpacity="0.03" />
+          <stop offset="0" stopColor="#8496ad" stopOpacity="0.25" />
+          <stop offset="1" stopColor="#8496ad" stopOpacity="0.03" />
         </linearGradient>
       </defs>
       <path d={area} fill={`url(#el-${uid})`} />
-      <path d={line} fill="none" stroke="#64748b" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={line} fill="none" stroke="var(--chart-elev)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
       {peakFt != null && (
         <g transform={`translate(${x(peakI)}, ${y(max)})`}>
-          <circle r={3.5} fill="#fff" stroke="#64748b" strokeWidth={2} />
+          <circle r={3.5} fill="#fff" stroke="var(--chart-elev)" strokeWidth={2} />
           <text x={0} y={-8} textAnchor="middle" fontSize="10" fontWeight={700} fill={INK} className="num">
             +{peakFt}ft
           </text>
@@ -274,7 +275,7 @@ export function Sparkline({ data, width = 64, height = 24 }: { data: number[]; w
   const line = data.map((v, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden>
-      <path d={line} fill="none" stroke="#1677ff" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={line} fill="none" stroke="var(--blue-600)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

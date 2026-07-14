@@ -15,6 +15,7 @@ import {
 } from "../map/geo";
 import type { RouteDef } from "../map/routes";
 import { MapLayers } from "./Basemap";
+import { useApp } from "../state/store";
 
 export function RouteMap({
   route,
@@ -22,7 +23,7 @@ export function RouteMap({
   animate = true,
   showPuck = false,
   interactive = false,
-  night = false,
+  night,
   fit = "route",
   rounded = 0,
   markerScale = 1,
@@ -34,7 +35,7 @@ export function RouteMap({
   animate?: boolean;
   showPuck?: boolean;
   interactive?: boolean;
-  night?: boolean;
+  night?: boolean; // omit to follow the app theme
   fit?: "route" | "all";
   rounded?: number;
   markerScale?: number;
@@ -42,6 +43,8 @@ export function RouteMap({
   height?: number | string;
 }) {
   const uid = useId().replace(/:/g, "");
+  const { dark } = useApp();
+  const isNight = night ?? dark;
   const pts = useMemo(() => nodesToPoints(route.nodes), [route.nodes]);
   const routeD = useMemo(() => smoothPath(pts, route.type === "loop"), [pts, route.type]);
   const len = useMemo(() => pathLength(pts), [pts]);
@@ -82,19 +85,19 @@ export function RouteMap({
       >
         <defs>
           <linearGradient id={`route-${uid}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2a83ff" />
-            <stop offset="1" stopColor="#1677ff" />
+            <stop offset="0" stopColor="var(--blue-500)" />
+            <stop offset="1" stopColor="var(--blue-600)" />
           </linearGradient>
           <filter id={`soft-${uid}`} x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow dx="0" dy="1.5" stdDeviation="2" floodColor="#0b1530" floodOpacity="0.18" />
           </filter>
           <radialGradient id={`puckglow-${uid}`}>
-            <stop offset="0" stopColor="#1677ff" stopOpacity="0.32" />
-            <stop offset="1" stopColor="#1677ff" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--blue-500)" stopOpacity="0.35" />
+            <stop offset="1" stopColor="var(--blue-500)" stopOpacity="0" />
           </radialGradient>
         </defs>
 
-        <MapLayers night={night} view={view} />
+        <MapLayers night={isNight} view={view} />
 
         {/* route shadow */}
         <path
@@ -124,7 +127,7 @@ export function RouteMap({
           <path
             d={routeD}
             fill="none"
-            stroke={night ? "#6d86b5" : "#9fb6d8"}
+            stroke={isNight ? "#6d86b5" : "#9fb6d8"}
             strokeWidth={7.5}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -148,7 +151,7 @@ export function RouteMap({
         {showPuck && (
           <g>
             <circle cx={puck.pt.x} cy={puck.pt.y} r={26} fill={`url(#puckglow-${uid})`} />
-            <circle cx={puck.pt.x} cy={puck.pt.y} r={9} fill="#1677ff" stroke="#fff" strokeWidth={3.5} />
+            <circle cx={puck.pt.x} cy={puck.pt.y} r={9} fill="var(--blue-600)" stroke="#fff" strokeWidth={3.5} />
           </g>
         )}
       </svg>

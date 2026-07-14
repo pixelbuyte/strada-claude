@@ -264,7 +264,7 @@
   border-radius: 13px;
   overflow: hidden;
   flex: none;
-  background: #e8edf5;
+  background: var(--map-land);
 }
 .routecard-body {
   flex: 1;
@@ -1207,9 +1207,9 @@
   transition: all var(--dur-2) var(--ease-out);
 }
 .filter-chip.on {
-  background: var(--ink-900);
-  color: #fff;
-  border-color: var(--ink-900);
+  background: var(--inverse-bg);
+  color: var(--inverse-ink);
+  border-color: var(--inverse-bg);
 }
 .history-row {
   display: flex;
@@ -1229,7 +1229,7 @@
   border-radius: 12px;
   overflow: hidden;
   flex: none;
-  background: #e8edf5;
+  background: var(--map-land);
 }
 .hist-stat {
   font-size: 12.5px;
@@ -1320,7 +1320,7 @@
   border-radius: 13px;
   overflow: hidden;
   flex: none;
-  background: #e8edf5;
+  background: var(--map-land);
 }
 .explore-card-body {
   flex: 1;
@@ -1590,8 +1590,8 @@
   border-radius: 12px;
   display: grid;
   place-items: center;
-  background: var(--ink-900);
-  color: #fff;
+  background: var(--inverse-bg);
+  color: var(--inverse-ink);
   flex: none;
 }
 .dna-track {
@@ -1847,7 +1847,7 @@
 .banner-danger .banner-action { background: var(--red-500); color: #fff; }
 .banner-neutral { background: var(--surface-3); border-color: var(--line); }
 .banner-neutral .banner-ico { background: #fff; color: var(--ink-500); }
-.banner-neutral .banner-action { background: var(--ink-900); color: #fff; }
+.banner-neutral .banner-action { background: var(--inverse-bg); color: var(--inverse-ink); }
 
 /* ---------------- States gallery ---------------- */
 .state-case {
@@ -2088,8 +2088,8 @@
   height: 38px;
   padding: 0 16px;
   border-radius: var(--r-pill);
-  background: var(--ink-900);
-  color: #fff;
+  background: var(--inverse-bg);
+  color: var(--inverse-ink);
   font-size: 14px;
   font-weight: 620;
   display: grid;
@@ -2141,4 +2141,50 @@
   background: var(--sky);
   color: var(--blue-600);
   flex: none;
+}
+
+/* ============================================================
+   Dark theme — targeted overrides for surfaces that hardcode
+   light glass/tint colors.
+   ============================================================ */
+:root[data-theme="dark"] .hero-tag,
+:root[data-theme="dark"] .result-flag.alt,
+:root[data-theme="dark"] .explore-map-count {
+  background: rgba(16, 28, 58, 0.88);
+  color: var(--ink-800);
+}
+:root[data-theme="dark"] .banner-info { border-color: #234a8c; }
+:root[data-theme="dark"] .banner-warn { border-color: #5c4315; }
+:root[data-theme="dark"] .banner-danger { border-color: #5e2a33; }
+:root[data-theme="dark"] .banner-info .banner-ico,
+:root[data-theme="dark"] .banner-warn .banner-ico,
+:root[data-theme="dark"] .banner-danger .banner-ico,
+:root[data-theme="dark"] .banner-neutral .banner-ico {
+  background: rgba(255, 255, 255, 0.08);
+}
+:root[data-theme="dark"] .banner-warn .banner-action,
+:root[data-theme="dark"] .banner-danger .banner-action {
+  color: #17203a;
+}
+:root[data-theme="dark"] .perm-row.on {
+  background: #10301f;
+  border-color: #1f5c3d;
+}
+:root[data-theme="dark"] .ob-avoid {
+  background: var(--green-50);
+  border-color: #1f5c3d;
+}
+:root[data-theme="dark"] .skl-shimmer {
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.07) 50%, transparent 70%);
+}
+:root[data-theme="dark"] .upsell,
+:root[data-theme="dark"] .recap-insight {
+  border: 1px solid var(--line-strong);
+}
+:root[data-theme="dark"] .live-pause {
+  background: var(--inverse-bg);
+  color: var(--inverse-ink);
+}
+:root[data-theme="dark"] .group-walk-count {
+  box-shadow: 0 0 0 2.5px #2f6cd4;
 }

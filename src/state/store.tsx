@@ -28,12 +28,15 @@ export type OnboardingData = {
   social: string;
 };
 
+export type ThemePref = "system" | "light" | "dark";
+
 export type AppState = {
   onboarded: boolean;
   premium: boolean;
   reducedMotion: boolean;
   highContrast: boolean;
   hideHome: boolean;
+  theme: ThemePref;
   onboarding: OnboardingData;
 };
 
@@ -56,6 +59,7 @@ const DEFAULT_STATE: AppState = {
   reducedMotion: false,
   highContrast: false,
   hideHome: true,
+  theme: "system",
   onboarding: DEFAULT_ONBOARDING,
 };
 
@@ -93,6 +97,7 @@ function load(): AppState {
 
 type Ctx = {
   state: AppState;
+  dark: boolean; // resolved theme (pref + system)
   set: (patch: Partial<AppState>) => void;
   setOnboarding: (patch: Partial<OnboardingData>) => void;
   completeOnboarding: () => void;
@@ -100,8 +105,22 @@ type Ctx = {
 };
 const AppCtx = createContext<Ctx | null>(null);
 
+function systemPrefersDark(): boolean {
+  return typeof matchMedia !== "undefined" && matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, undefined, load);
+  const [systemDark, setSystemDark] = useState(systemPrefersDark);
+
+  useEffect(() => {
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const onChange = (e: MediaQueryListEvent) => setSystemDark(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const dark = state.theme === "dark" || (state.theme === "system" && systemDark);
 
   useEffect(() => {
     try {
@@ -113,21 +132,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.dataset.contrast = state.highContrast ? "high" : "normal";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
     document.documentElement.style.setProperty(
       "--motion-scale",
       state.reducedMotion ? "0" : "1"
     );
-  }, [state.highContrast, state.reducedMotion]);
+  }, [state.highContrast, state.reducedMotion, dark]);
 
   const value = useMemo<Ctx>(
     () => ({
       state,
+      dark,
       set: (patch) => dispatch({ type: "SET", patch }),
       setOnboarding: (patch) => dispatch({ type: "ONBOARDING", patch }),
       completeOnboarding: () => dispatch({ type: "COMPLETE_ONBOARDING" }),
       resetOnboarding: () => dispatch({ type: "RESET_ONBOARDING" }),
     }),
-    [state]
+    [state, dark]
   );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;

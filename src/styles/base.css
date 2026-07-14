@@ -18,7 +18,7 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   color: var(--fg);
-  background: #e9edf3;
+  background: var(--backdrop);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-feature-settings: "cv05" 1, "ss01" 1;
@@ -187,6 +187,14 @@ p {
       #eef2f8 0%,
       #e4e9f1 55%,
       #dbe1ec 100%
+    );
+}
+:root[data-theme="dark"] .viewport {
+  background: radial-gradient(
+      120% 100% at 50% -10%,
+      #0b1020 0%,
+      #070b16 55%,
+      #04060c 100%
     );
 }
 @media (max-width: 460px) {
