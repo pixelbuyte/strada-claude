@@ -41,7 +41,7 @@ export function StatusBar({ dark = false }: { dark?: boolean }) {
   );
 }
 function SignalGlyph({ dark }: { dark: boolean }) {
-  const c = dark ? "#fff" : "#0b1530";
+  const c = "currentColor";
   return (
     <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden>
       {[0, 1, 2, 3].map((i) => (
@@ -51,7 +51,7 @@ function SignalGlyph({ dark }: { dark: boolean }) {
   );
 }
 function WifiGlyph({ dark }: { dark: boolean }) {
-  const c = dark ? "#fff" : "#0b1530";
+  const c = "currentColor";
   return (
     <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke={c} strokeWidth="1.6" strokeLinecap="round" aria-hidden>
       <path d="M2 4.5C4 2.8 6 2 8.5 2S13 2.8 15 4.5M4.4 7C5.6 6 7 5.5 8.5 5.5S11.4 6 12.6 7" />
@@ -60,7 +60,7 @@ function WifiGlyph({ dark }: { dark: boolean }) {
   );
 }
 function BatteryGlyph({ dark }: { dark: boolean }) {
-  const c = dark ? "#fff" : "#0b1530";
+  const c = "currentColor";
   return (
     <svg width="26" height="13" viewBox="0 0 26 13" aria-hidden>
       <rect x="1" y="1.5" width="21" height="10" rx="3" fill="none" stroke={c} strokeOpacity="0.4" strokeWidth="1" />

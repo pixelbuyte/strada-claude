@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import { Screen, PageHeader } from "../components/Shell";
 import { Icon } from "../components/Icon";
-import { Avatar, Badge, ListRow, Toggle, SectionLabel } from "../components/ui";
-import { useApp, useToast } from "../state/store";
+import { Avatar, Badge, ListRow, Toggle, SectionLabel, Segmented } from "../components/ui";
+import { useApp, useToast, type ThemePref } from "../state/store";
 
 export function Settings() {
   const nav = useNavigate();
@@ -53,6 +53,23 @@ export function Settings() {
           <ListRow icon="pin" title="Blur start & end points" right={<Toggle on onChange={() => {}} label="Blur start and end" />} />
           <ListRow icon="phone" tint="red" title="Trusted contacts" sub="Mara Ellis" onClick={() => {}} />
           <ListRow icon="location" title="Auto-share on evening walks" right={<Toggle on={false} onChange={() => {}} label="Auto share" />} />
+        </div>
+
+        {/* Appearance */}
+        <SectionLabel>Appearance</SectionLabel>
+        <div className="list-card" style={{ padding: "14px 16px" }}>
+          <Segmented<ThemePref>
+            value={state.theme}
+            onChange={(v) => set({ theme: v })}
+            options={[
+              { value: "system", label: "System" },
+              { value: "light", label: "Light" },
+              { value: "dark", label: "Dark" },
+            ]}
+          />
+          <p className="t-caption muted" style={{ marginTop: 10 }}>
+            Dark mode switches the map to a night style and dims every surface.
+          </p>
         </div>
 
         {/* Accessibility */}

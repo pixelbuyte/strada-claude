@@ -5,6 +5,7 @@
 import { useId } from "react";
 import { NODES, smoothPath, nodesToPoints, type Pt } from "../map/geo";
 import { MapLayers } from "./Basemap";
+import { useApp } from "../state/store";
 import type { RouteDef } from "../map/routes";
 
 export function AreaMap({
@@ -19,6 +20,7 @@ export function AreaMap({
   showRoute?: boolean;
 }) {
   const uid = useId().replace(/:/g, "");
+  const { dark } = useApp();
   const view = { x: 60, y: 90, w: 880, h: 820 };
   const active = routes.find((r) => r.id === activeId) ?? routes[0];
   const activePts: Pt[] = active ? nodesToPoints(active.nodes) : [];
@@ -41,12 +43,12 @@ export function AreaMap({
             <feDropShadow dx="0" dy="2" stdDeviation="2.5" floodColor="#0b1530" floodOpacity="0.22" />
           </filter>
         </defs>
-        <MapLayers view={view} />
+        <MapLayers night={dark} view={view} />
 
         {showRoute && active && (
           <>
             <path d={activeD} fill="none" stroke="#0b1530" strokeOpacity={0.14} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" transform="translate(0,2.5)" />
-            <path d={activeD} fill="none" stroke="#1677ff" strokeWidth={6.5} strokeLinecap="round" strokeLinejoin="round" strokeOpacity={0.95} />
+            <path d={activeD} fill="none" stroke="var(--blue-600)" strokeWidth={6.5} strokeLinecap="round" strokeLinejoin="round" strokeOpacity={0.95} />
           </>
         )}
 
@@ -54,9 +56,9 @@ export function AreaMap({
           <g key={i} transform={`translate(${p.pt.x},${p.pt.y})`} filter={`url(#ap-${uid})`}>
             {p.active ? (
               <>
-                <path d="M0,4 C-9,-6 -12,-12 -12,-17 A12,12 0 1 1 12,-17 C12,-12 9,-6 0,4 Z" fill="#1677ff" />
+                <path d="M0,4 C-9,-6 -12,-12 -12,-17 A12,12 0 1 1 12,-17 C12,-12 9,-6 0,4 Z" fill="var(--blue-600)" />
                 <circle cx="0" cy="-17" r="6" fill="#fff" />
-                <circle cx="0" cy="-17" r="2.6" fill="#1677ff" />
+                <circle cx="0" cy="-17" r="2.6" fill="var(--blue-600)" />
               </>
             ) : (
               <>
